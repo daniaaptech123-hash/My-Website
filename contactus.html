@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTACT US</title>
+ <link rel="stylesheet" href="css/bootstrap.css">
+ <style>
+/* 1. New rule to make all H2 pink */
+h2 {
+    color: #d12d6d !important; /* !important lagaya taake Bootstrap ki dark class override ho jaye */
+    font-weight: bold;
+}
+.sub-btn {
+ background-color: #d12d6d;
+ color: white;
+ padding: 7px 20px;
+ border: none;
+ border-radius: 5px;
+ font-size: 14px;
+ transition: 0.3s;
+}
+.sub-btn:hover {
+ background-color: #b4245a;
+}
+</style>
+</head>
+<body>
+  <body>
+ <div id="header"></div>
+ <div class="container-fluid">
+<div class="row">
+<div class="col-lg-6 mt-5">
+<h2>Contact Us</h2>
+ <form class="form mb-5" onsubmit="return Validation()">
+ <input type="text" placeholder="Enter username" class="form-control" id="user"> <br>
+ <small id="usererror" class="text-danger"></small> <br>
+ <input type="email" placeholder="Enter Email" class="form-control" id="email"> <br>
+ <small id="emailerror" class="text-danger"></small> <br>
+ <textarea placeholder="Message" rows="10" cols="10" class="form-control" id="msg"></textarea> <br>
+ <small id="msgerror"class="text-danger"></small> <br>
+<button class="sub-btn">Submit</button>
+ </form>
+ </div>
+<div class="col-lg-6 mt-5">
+ <h2>Our Location</h2>
+ <p id="loc" style="display: none;"></p>
+ <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.3030987924017!2d67.14949697492224!3d24.887640877911526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33999ec8ecc87%3A0xda9cc5004c86e53f!2sMETRO%20Stargate%20Store%2C%20Karachi!5e0!3m2!1sen!2s!4v1765039006320!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+</div>
+</div>
+<script src="js/bootstrap.bundle.js"></script>
+<script>
+  var address = document.getElementById("loc"); 
+        if(navigator.geolocation)
+        {
+            navigator.geolocation.getCurrentPosition(success, error);
+        }
+        else
+        {
+            address.innerHTML = "Geo location is not supported by your browser" ;
+         
+        }
+
+    function success(position)
+    {
+        address.innerHTML = "Latitude: "+position.coords.latitude + "<br>Longitude: " +position.coords.longitude ; 
+    }
+    function error()
+    {
+        address.innerHTML = "Can't Find your location"
+    }
+
+    function Validation()
+    {
+        var user = document.getElementById("user").value;
+        var email = document.getElementById("email").value;
+        var msg = document.getElementById("msg").value;
+
+        // Regular Expression
+        var usercheck = /^[a-zA-Z ]{3,20}$/;
+        var emailcheck = /^[a-z\d]{3,}@{1}[a-z]{3,}[.]{1}[a-z]{2,6}$/ ;
+        var msgcheck = /^[a-zA-Z ,-.!@#$%^&*()]{10,}$/ ;
+
+        if(usercheck.test(user))
+        {
+            document.getElementById("usererror").innerHTML = "" ;
+        }
+        else
+        {
+             document.getElementById("usererror").innerHTML = "Please provide correct user name" ;
+                return false;
+        }
+          if(emailcheck.test(email))
+        {
+            document.getElementById("emailerror").innerHTML = "" ;
+        }
+        else
+        {
+             document.getElementById("emailerror").innerHTML = "Please provide correct email" ;
+                return false;
+        }
+          if(msgcheck.test(msg))
+        {
+            document.getElementById("msgerror").innerHTML = "" ;
+        }
+        else
+        {
+             document.getElementById("msgerror").innerHTML = "Your message must be 10 to onwards character" ;
+                return false;
+        }
+        alert("Your form has been submitted successfully") ;
+    }
+</script>
+<div id="footer"></div>
+ <script src="js/jquery-3.7.1.js"></script>
+<script>
+  $(document).ready(function(){
+    $("#header").load("header.html");
+    $("#footer").load("footer.html");
+  });
+</script>
+</body>
+</html>

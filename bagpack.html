@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Bag Pack</title>
+
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="css/bootstrap.css">
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+/* ================= PAGE STYLE ================= */
+body{
+    background:#f8f9fa;
+}
+
+/* ================= CARD STYLE ================= */
+.card{
+    margin-bottom:25px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+.card:hover{
+    transform:translateY(-5px);
+}
+
+.card img{
+    height:220px;
+    object-fit:cover;
+    border-top-left-radius:15px;
+    border-top-right-radius:15px;
+}
+
+/* ================= HEADING ================= */
+h1{
+    text-transform:uppercase;
+    font-weight:bold;
+}
+
+/* ================= BUY NOW BUTTON ================= */
+.btn-buy{
+    background:#d12d6d;
+    color:white;
+    border:none;
+    border-radius:25px;
+    padding:7px 20px;
+    transition:0.3s;
+}
+.btn-buy:hover{
+    background:#b4245a;
+    color:white;
+}
+
+/* ================= MODAL IMAGE (BEAUTIFUL) ================= */
+.modal-body img{
+    max-height:260px;        /* image zyada lambi nahi hogi */
+    object-fit:contain;     /* image natural lagegi */
+    background:#f1f1f1;
+    padding:10px;
+    border-radius:12px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- Header -->
+<div id="header"></div>
+
+<div class="container">
+<h1 class="text-center mt-5">Bag Pack</h1>
+
+<!-- Products Row -->
+<div class="row" id="myrow"></div>
+</div>
+
+<!-- Footer -->
+<div id="footer"></div>
+
+<!-- Scripts -->
+<script src="js/jquery-3.7.1.js"></script>
+<script src="js/bootstrap.bundle.js"></script>
+<script src="js/data.js"></script>
+
+<script>
+// Load header & footer
+$(document).ready(function(){
+    $("#header").load("header.html");
+    $("#footer").load("footer.html");
+});
+
+// ================= DYNAMIC PRODUCTS =================
+var myrow = document.getElementById("myrow");
+
+for(var i=0;i<bagpack.length;i++){
+
+    var modalId = "bagpackModal" + i;
+
+    myrow.innerHTML += `
+    <!-- ================= PRODUCT CARD ================= -->
+    <!-- col-lg-4 = 3 cards per row -->
+    <div class="col-lg-4 col-md-6 col-sm-12">
+      <div class="card">
+        <img src="${bagpack[i].images}">
+        <div class="card-body text-center">
+          <h5>${bagpack[i].Name}</h5>
+          <p>Color: ${bagpack[i].Color}</p>
+          <p>Price: ${bagpack[i].Price}</p>
+
+          <!-- Buy Now Button -->
+          <button class="btn-buy" data-bs-toggle="modal" data-bs-target="#${modalId}">
+            Buy Now
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= MODAL ================= -->
+    <div class="modal fade" id="${modalId}" tabindex="-1">
+     <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content" style="border-radius:18px;">
+
+       <div class="modal-header">
+        <h5 class="modal-title">${bagpack[i].Name}</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+       </div>
+
+       <div class="modal-body text-center">
+        <!-- Image improved -->
+        <img src="${bagpack[i].images}" class="w-100 mb-3">
+        <p><strong>Size:</strong> ${bagpack[i].Size}</p>
+        <p><strong>Material:</strong> ${bagpack[i].Material}</p>
+        <p><strong>Color:</strong> ${bagpack[i].Color}</p>
+       </div>
+
+      </div>
+     </div>
+    </div>
+    `;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CONTACT US</title>
+ <link rel="stylesheet" href="css/bootstrap.css">
+ <style>
+    /* Navbar */
+.navbar {
+  padding: 10px 20px;
+  background-color: #000 !important;  /* BLACK NAVBAR */
+}
+.navbar-brand {
+  font-size: 25px;
+  letter-spacing: 1px;
+  color: white !important;
+}
+.nav-link {
+  font-size: 15px;
+  margin-left: 10px;
+  transition: 0.3s;
+  color: white !important;
+}
+.nav-link:hover {
+  color: #dd427e !important; /* pink hover */
+}
+.sub-btn {
+  background-color: #d12d6d;
+  color: white;
+  padding: 7px 20px;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: 0.3s;
+}
+.sub-btn:hover {
+  background-color: #b4245a;
+}
+/* Footer */
+footer {
+  background-color: #1a1a1a;
+  color: #fff;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 14px;
+}
+</style>
+</head>
+<body>
+    <!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-light shadow-sm">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" href="#">BAGS STORE</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">HOME</a></li>
+        <li class="nav-item"><a class="nav-link" href="faqs.html">FAQs</a></li>
+        <li class="nav-item"><a class="nav-link" href="aboutus.html">ABOUT US</a></li>
+        <li class="nav-item">
+          <a class="nav-link" href="contactus.html">CONTACT US</a>
+</li>
+        
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">CATEGORIES</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Tote Bags</a></li>
+            <li><a class="dropdown-item" href="#">Cross Body Bags</a></li>
+            <li><a class="dropdown-item" href="#">Shoulder Bags</a></li>
+            <li><a class="dropdown-item" href="#">Canvas Bags</a></li>
+            <li><a class="dropdown-item" href="#">Wallets</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<!--contact us form-->
+<div class="row">
+    <div class="col-lg-6 mt-5">
+        <h2 class="text-center text-dark">Contact Us</h2>
+        <form class="form" onsubmit="return Validation()">
+        <input type="text" placeholder="Enter username" class="form-control" id="user"> <br>
+        <small id="usererror" class="text-danger"></small> <br>
+        <input type="email" placeholder="Enter Email" class="form-control" id="email"> <br>
+        <small id="emailerror" class="text-danger"></small> <br>
+        <textarea placeholder="Message" rows="10" cols="10" class="form-control" id="msg"></textarea> <br>
+        <small  id="msgerror"  class="text-danger"></small> <br>
+        <button class="sub-btn">Submit</button>
+        </form>
+    </div>
+    <div class="col-lg-6 mt-5">
+      <h2 class="text-dark text-center">Our Location</h2>
+      <p id="loc" style="display: none;"></p>
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.3030987924017!2d67.14949697492224!3d24.887640877911526!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33999ec8ecc87%3A0xda9cc5004c86e53f!2sMETRO%20Stargate%20Store%2C%20Karachi!5e0!3m2!1sen!2s!4v1765039006320!5m2!1sen!2s" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</div>
+<script src="js/bootstrap.bundle.js"></script> 
+<script>
+  var address = document.getElementById("loc"); 
+        if(navigator.geolocation)
+        {
+            navigator.geolocation.getCurrentPosition(success, error);
+        }
+        else
+        {
+            address.innerHTML = "Geo location is not supported by your browser" ;
+         
+        }
+
+    function success(position)
+    {
+        address.innerHTML = "Latitude: "+position.coords.latitude + "<br>Longitude: " +position.coords.longitude ; 
+    }
+    function error()
+    {
+        address.innerHTML = "Can't Find your location"
+    }
+
+    function Validation()
+    {
+        var user = document.getElementById("user").value;
+        var email = document.getElementById("email").value;
+        var msg = document.getElementById("msg").value;
+
+        // Regular Expression
+        var usercheck = /^[a-zA-Z ]{3,20}$/;
+        var emailcheck = /^[a-z\d]{3,}@{1}[a-z]{3,}[.]{1}[a-z]{2,6}$/ ;
+        var msgcheck = /^[a-zA-Z ,-.!@#$%^&*()]{10,}$/ ;
+
+        if(usercheck.test(user))
+        {
+            document.getElementById("usererror").innerHTML = "" ;
+        }
+        else
+        {
+             document.getElementById("usererror").innerHTML = "Please provide correct user name" ;
+                return false;
+        }
+          if(emailcheck.test(email))
+        {
+            document.getElementById("emailerror").innerHTML = "" ;
+        }
+        else
+        {
+             document.getElementById("emailerror").innerHTML = "Please provide correct email" ;
+                return false;
+        }
+          if(msgcheck.test(msg))
+        {
+            document.getElementById("msgerror").innerHTML = "" ;
+        }
+        else
+        {
+             document.getElementById("msgerror").innerHTML = "Your message must be 10 to onwards character" ;
+                return false;
+        }
+        alert("Your form has been submitted successfully") ;
+    }
+</script>
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2025 BAGS STORE. All Rights Reserved.</p>
+</footer>
+</body>
+</html>

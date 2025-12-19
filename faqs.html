@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs</title>
+
+    <!-- Bootstrap -->
+    <link rel="stylesheet" href="css/bootstrap.css">
+
+    <style>
+    /* ================= GENERAL PAGE STYLE ================= */
+    body{
+        background:linear-gradient(135deg,#fdeff4,#f8f9fa);
+        font-family: "Segoe UI", Tahoma, sans-serif;
+    }
+
+    /* ================= PAGE HEADING ================= */
+    h2{
+        font-weight:800;
+        letter-spacing:1px;
+        margin-bottom:40px;
+        color:#df3778;
+    }
+
+    /* ================= ACCORDION WRAPPER ================= */
+    .accordion{
+        max-width:900px;
+        margin:auto;
+    }
+
+    /* ================= ACCORDION ITEM ================= */
+    .accordion-item{
+        border:none;
+        border-radius:15px !important;
+        margin-bottom:18px;
+        overflow:hidden;
+        box-shadow:0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    /* ================= ACCORDION BUTTON ================= */
+    .accordion-button{
+        background:linear-gradient(135deg,#e64986,#f06292);
+        color:white;
+        font-weight:600;
+        padding:18px;
+        font-size:16px;
+    }
+
+    .accordion-button:not(.collapsed){
+        background:linear-gradient(135deg,#b4245a,#d12d6d);
+        color:white;
+        box-shadow:none;
+    }
+
+    .accordion-button:focus{
+        box-shadow:none;
+    }
+
+    /* ================= ACCORDION BODY ================= */
+    .accordion-body{
+        background:white;
+        font-size:15px;
+        line-height:1.7;
+        color:#444;
+        padding:20px 25px;
+    }
+
+    .accordion-body strong{
+        color:#d12d6d;
+        display:block;
+        margin-bottom:6px;
+    }
+
+    /* ================= SMOOTH ANIMATION FEEL ================= */
+    .accordion-collapse{
+        transition:0.4s ease;
+    }
+
+    /* ================= MOBILE RESPONSIVE ================= */
+    @media(max-width:576px){
+        h2{
+            font-size:22px;
+        }
+        .accordion-button{
+            font-size:14px;
+        }
+    }
+    </style>
+
+</head>
+<body>
+
+<div id="header"></div>
+
+<div class="container-fluid"> 
+
+<!-- FAQs -->
+<div class="row">
+    <div class="col-lg-12 mt-5">
+        <h2 class="text-center">FREQUENTLY ASKED QUESTIONS</h2>
+
+        <div class="accordion" id="accordionExample">
+
+<!-- Question 1 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+      Question #1
+    </button>
+  </h2>
+  <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>What is BagStore?</strong>
+      BagStore is an online shop where you can find stylish handbags, backpacks, travel bags, and accessories.
+      We offer a wide variety of designs for all ages.
+      Our goal is to provide quality bags at affordable prices.
+    </div>
+  </div>
+</div>
+
+<!-- Question 2 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+      Question #2
+    </button>
+  </h2>
+  <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>Are your products original?</strong>
+      Yes, we offer 100% original and high-quality products.
+      Every item goes through a quality check before shipping.
+      We make sure you receive exactly what you see on our website.
+    </div>
+  </div>
+</div>
+
+<!-- Question 3 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+      Question #3
+    </button>
+  </h2>
+  <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>How long does delivery take?</strong>
+      Our standard delivery time is 3–5 working days.
+      Some cities may receive orders even earlier.
+      We will keep you updated once your order is dispatched.
+    </div>
+  </div>
+</div>
+
+<!-- Question 4 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+      Question #4
+    </button>
+  </h2>
+  <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>Do you offer Cash on Delivery?</strong>
+      Yes, Cash on Delivery is available for most areas.
+      You can pay once the order reaches your doorstep.
+    </div>
+  </div>
+</div>
+
+<!-- Question 5 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+      Question #5
+    </button>
+  </h2>
+  <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>What are the shipping charges?</strong>
+      Shipping charges depend on your city and order size.
+ Final shipping cost is shown at checkout.
+    </div>
+  </div>
+</div>
+
+<!-- Question 6 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseSix">
+      Question #6
+    </button>
+  </h2>
+  <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>Can I return or exchange a product?</strong>
+      Yes, returns or exchanges are accepted within 7 days.
+      Product must be unused and in original packaging.
+    </div>
+  </div>
+</div>
+
+<!-- Question 7 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseSeven">
+      Question #7
+    </button>
+  </h2>
+  <div id="collapseSeven" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>How can I place an order?</strong>
+      Choose your bag, add to cart, fill delivery details,
+      and confirm your order.
+    </div>
+  </div>
+</div>
+
+<!-- Question 8 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseEight">
+      Question #8
+    </button>
+  </h2>
+  <div id="collapseEight" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>Can I track my order?</strong>
+      Yes, once shipped, a tracking number is provided
+      so you can monitor delivery.
+    </div>
+  </div>
+</div>
+
+<!-- Question 9 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseNine">
+      Question #9
+    </button>
+  </h2>
+  <div id="collapseNine" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>Do you accept bulk orders?</strong>
+      Yes, wholesale & bulk orders are accepted.
+      Contact support for special pricing.
+    </div>
+  </div>
+</div>
+
+<!-- Question 10 -->
+<div class="accordion-item">
+  <h2 class="accordion-header">
+    <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#collapseTen">
+      Question #10
+    </button>
+  </h2>
+  <div id="collapseTen" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+    <div class="accordion-body">
+      <strong>How can I contact customer support?</strong>
+      Visit our Contact Us page or reach us via WhatsApp
+      or email. We respond quickly.
+    </div>
+  </div>
+</div>
+
+        </div>
+    </div>
+</div>
+
+</div>
+
+<div id="footer"></div>
+
+<script src="js/bootstrap.bundle.js"></script>
+<script src="js/jquery-3.7.1.js"></script>
+<script>
+$(document).ready(function(){
+    $("#header").load("header.html");
+    $("#footer").load("footer.html");
+});
+</script>
+
+</body>
+</html>
